@@ -75,9 +75,25 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
 // Retorna una nueva List* que contiene elementos de tipo char* (las etiquetas)
 List* getAdjacentLabels(Graph* g, const char* label) {
     if (!g || !label) return NULL;
+    
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)label);
+    if(par==NULL) return NULL;
+    
+    List* lista = (List*)par->value;
+    
 
-
-    return NULL; 
+    List* adj = list_create();
+    
+    Edge* aux= list_first(lista);
+    
+    if(lista == NULL) return NULL;
+    else {
+        while(aux!=NULL){
+            list_pushBack(adj, aux->target);
+            aux= list_next(lista);
+        }
+    }
+    return adj; 
 }
 
 void destroyGraph(Graph* g) {
