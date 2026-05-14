@@ -104,12 +104,12 @@ List* getAdjacentLabels(Graph* g, const char* label) {
     Edge* aux= list_first(lista);
     
     if(lista == NULL) return NULL;
-    else {
-        while(aux!=NULL){
-            list_pushBack(adj,aux->target);
-            aux= list_next(lista);
-        }
+
+    while(aux!=NULL){
+        list_pushBack(adj,(char*)aux->target);
+        aux= list_next(lista);
     }
+
     return adj; 
 }
 
