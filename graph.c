@@ -47,6 +47,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     if(nuevo == NULL) return;
     nuevo->weight = Weight;
+    
     nuevo->target = strdup(dest);
     if(nuevo->target == NULL){
         free(nuevo->target);
@@ -99,7 +100,7 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     // Si no existe el origen o terminamos de iterar sin encontrar el destino
     return -1; 
 }
-
+/*
 // Retorna una nueva List* que contiene elementos de tipo char* (las etiquetas)
 List* getAdjacentLabels(Graph* g, const char* label) {
     if (!g || !label) return NULL;
@@ -121,7 +122,7 @@ List* getAdjacentLabels(Graph* g, const char* label) {
 
     return adj; 
 }
-
+*/
 void destroyGraph(Graph* g) {
     if (!g) return;
 
