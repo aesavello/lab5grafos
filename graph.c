@@ -38,7 +38,7 @@ void addNode(Graph* g, const char* label) {
 
 void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     if (!g || !src || !dest) return;
-    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)label1);
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)src);
     if(par==NULL) return;
     if(par->value==NULL){
         par->value = list_create();
