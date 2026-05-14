@@ -51,6 +51,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     }
     
     List* lista = (List*)par->value;
+    if(lista==NULL) return;
     //char * _strdup(const char * str)
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     if(nuevo == NULL) return;
