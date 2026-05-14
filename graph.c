@@ -41,26 +41,28 @@ void addNode(Graph* g, const char* label) {
 
 }
 
-void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
+void addEdge(Graph* g, const char* src, const char* dest, int weight) {
     if (!g || !src || !dest) return;
 
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     if(nuevo == NULL) return;
-    nuevo->weight = Weight;
+    
     nuevo->target = strdup(dest);
     if(nuevo->target == NULL){
         free(nuevo->target);
         return;
     }
-    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)src);
-    if(par==NULL) return;
-    if(par->value==NULL)return;
     
-    List* lista = (List*)par->value;
-    if(lista==NULL) return;
+    nuevo->weight = weight;
+    MapPair* par = map_search(g->adjacencyMap, (void*)src);
+    if(par==NULL) return;
+    if(par->value==NULL) return;
+    
+    List* adj = par->value;
+    if(adj==NULL) return;
     //char * _strdup(const char * str)
     
-    list_pushBack(lista, nuevo);
+    list_pushBack(adj, nuevo);
 
 }
 /*typedef struct {
