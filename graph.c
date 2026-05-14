@@ -55,10 +55,10 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     }
     MapPair* par = (MapPair*)map_search(g->adjacencyMap, (void*)src);
     if(par==NULL) return;
-    /*if(par->value==NULL){
+    if(par->value==NULL){
         par->value = list_create();
     }
-    */
+    
     List* lista = (List*)par->value;
     if(lista==NULL) return;
     //char * _strdup(const char * str)
