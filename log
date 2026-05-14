@@ -58,3 +58,9 @@ graph.c:46:26: error: returning ‘int’ from a function with return type ‘Li
    46 |     if(par==NULL) return -1;
       |                          ^
 9ad1b34
+Thu May 14 08:15:45 PM UTC 2026: 
+ graph.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ tests:  2|4
+========================================
+8febd11
