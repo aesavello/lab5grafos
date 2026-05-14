@@ -37,7 +37,7 @@ Graph* createGraph() {
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
     List* lista = (List*)list_create;
-    map_insert(g->adjacencyMap, (char*)label, lista);
+    map_insert(g->adjacencyMap, _strdup(label), lista);
 
 }
 
@@ -51,7 +51,7 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     }
     
     List* lista = (List*)par->value;
-    
+    //char * _strdup(const char * str)
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     nuevo->weight=Weight;
     char* strin = _strdup(dest);

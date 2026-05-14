@@ -149,3 +149,34 @@ graph.c:57:19: note: previous implicit declaration of ‘_strdup’ with type �
    57 |     char* strin = _strdup(dest);
       |                   ^~~~~~~
 7db2e63
+Thu May 14 08:43:56 PM UTC 2026: 
+ graph.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addNode’:
+graph.c:40:33: error: implicit declaration of function ‘_strdup’; did you mean ‘strdup’? [-Wimplicit-function-declaration]
+   40 |     map_insert(g->adjacencyMap, _strdup(label), lista);
+      |                                 ^~~~~~~
+      |                                 strdup
+graph.c:40:33: error: passing argument 2 of ‘map_insert’ makes pointer from integer without a cast [-Wint-conversion]
+   40 |     map_insert(g->adjacencyMap, _strdup(label), lista);
+      |                                 ^~~~~~~~~~~~~~
+      |                                 |
+      |                                 int
+In file included from graph.c:8:
+map.h:18:33: note: expected ‘void *’ but argument is of type ‘int’
+   18 | void map_insert(Map *map, void *key, void *value);
+      |                           ~~~~~~^~~
+graph.c: In function ‘addEdge’:
+graph.c:57:19: error: initialization of ‘char *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+   57 |     char* strin = _strdup(dest);
+      |                   ^~~~~~~
+test.c: At top level:
+test.c:9:8: error: conflicting types for ‘_strdup’; have ‘char *(const char *)’
+    9 | char * _strdup(const char * str) {
+      |        ^~~~~~~
+graph.c:40:33: note: previous implicit declaration of ‘_strdup’ with type ‘int()’
+   40 |     map_insert(g->adjacencyMap, _strdup(label), lista);
+      |                                 ^~~~~~~
+3d60742
