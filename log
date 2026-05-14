@@ -92,3 +92,19 @@ Thu May 14 08:30:27 PM UTC 2026:
  tests:  3|3
 ========================================
 5b31479
+Thu May 14 08:32:30 PM UTC 2026: 
+ graph.c | 2 ++
+ 1 file changed, 2 insertions(+)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addNode’:
+graph.c:37:16: error: passing argument 1 of ‘map_insert’ from incompatible pointer type [-Wincompatible-pointer-types]
+   37 |     map_insert(g, (char*)label, lista);
+      |                ^
+      |                |
+      |                Graph *
+In file included from graph.c:8:
+map.h:18:22: note: expected ‘Map *’ but argument is of type ‘Graph *’
+   18 | void map_insert(Map *map, void *key, void *value);
+      |                 ~~~~~^~~
+2a1d77e
