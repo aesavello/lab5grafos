@@ -53,14 +53,12 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
         free(nuevo->target);
         return;
     }
-    
-    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)src);
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (void*)src);
     if(par==NULL) return;
-    
-    if(par->value==NULL){
+    /*if(par->value==NULL){
         par->value = list_create();
     }
-    
+    */
     List* lista = (List*)par->value;
     if(lista==NULL) return;
     //char * _strdup(const char * str)
@@ -100,7 +98,7 @@ int getWeight(Graph* g, const char* label1, const char* label2) {
     // Si no existe el origen o terminamos de iterar sin encontrar el destino
     return -1; 
 }
-/*
+
 // Retorna una nueva List* que contiene elementos de tipo char* (las etiquetas)
 List* getAdjacentLabels(Graph* g, const char* label) {
     if (!g || !label) return NULL;
@@ -122,7 +120,7 @@ List* getAdjacentLabels(Graph* g, const char* label) {
 
     return adj; 
 }
-*/
+
 void destroyGraph(Graph* g) {
     if (!g) return;
 
