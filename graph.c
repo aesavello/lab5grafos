@@ -36,7 +36,7 @@ Graph* createGraph() {
 
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
-    List* lista = (List*)list_create;
+    List* lista = (List*)list_create();
     map_insert(g->adjacencyMap, strdup(label), lista);
 
 }
