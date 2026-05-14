@@ -45,9 +45,22 @@ List* getEdges(Graph* g, const char* label) {
 
     return NULL;
 }
-
+/*typedef struct {
+        char* target; // Etiqueta del nodo destino
+        int weight;   // Peso de la conexión
+    } Edge;
+*/
 int getWeight(Graph* g, const char* label1, const char* label2) {
     if (!g || !label1 || !label2) return -1;
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, label1);
+    List* lista = (List*)par->value;
+    Edge* aux= list_first(lista);
+    while(aux!=NULL){
+        if(is_equal_string(aux->target, label2)){
+            return aux->weight;
+        }
+        aux= list_next(lista);
+    }
     
     // Si no existe el origen o terminamos de iterar sin encontrar el destino
     return -1; 
