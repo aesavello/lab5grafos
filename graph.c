@@ -27,8 +27,10 @@ int is_equal_string(void *key1, void *key2) {
  * ========================================= */
 
 Graph* createGraph() {
-    
-    return NULL;
+    Graph* g = (Graph*)malloc(sizeof(Graph));
+    g->adjacencyMap = map_create(is_equal_string);
+    if(g==NULL) return NULL;
+    return g;
 }
 
 void addNode(Graph* g, const char* label) {
@@ -103,7 +105,7 @@ List* getAdjacentLabels(Graph* g, const char* label) {
     if(lista == NULL) return NULL;
     else {
         while(aux!=NULL){
-            list_pushBack(adj, aux->target);
+            list_pushBack(adj, (char*)aux->target);
             aux= list_next(lista);
         }
     }
