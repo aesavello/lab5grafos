@@ -54,7 +54,8 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     nuevo->weight=Weight;
-    nuevo->target = (void*)dest;
+    char* strin = _strdup(dest);
+    nuevo->target = strin;
     list_pushBack(lista, nuevo);
 
 }

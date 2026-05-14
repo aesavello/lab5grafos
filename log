@@ -130,3 +130,22 @@ Thu May 14 08:39:54 PM UTC 2026:
  1 file changed, 2 insertions(+), 2 deletions(-)
  tests:  0|0
 fea9e40
+Thu May 14 08:42:57 PM UTC 2026: 
+ graph.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+graph.c: In function ‘addEdge’:
+graph.c:57:19: error: implicit declaration of function ‘_strdup’; did you mean ‘strdup’? [-Wimplicit-function-declaration]
+   57 |     char* strin = _strdup(dest);
+      |                   ^~~~~~~
+      |                   strdup
+graph.c:57:19: error: initialization of ‘char *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+test.c: At top level:
+test.c:9:8: error: conflicting types for ‘_strdup’; have ‘char *(const char *)’
+    9 | char * _strdup(const char * str) {
+      |        ^~~~~~~
+graph.c:57:19: note: previous implicit declaration of ‘_strdup’ with type ‘int()’
+   57 |     char* strin = _strdup(dest);
+      |                   ^~~~~~~
+7db2e63
