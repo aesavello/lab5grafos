@@ -27,6 +27,7 @@ int is_equal_string(void *key1, void *key2) {
  * ========================================= */
 
 Graph* createGraph() {
+    
     return NULL;
 }
 
@@ -35,11 +36,25 @@ void addNode(Graph* g, const char* label) {
 
 }
 
-void addEdge(Graph* g, const char* src, const char* dest, int weight) {
+void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     if (!g || !src || !dest) return;
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)label1);
+    if(par==NULL) return;
+    if(par->value==NULL){
+        par->value = list_create();
+    }
+    List* lista = (List*)par->value;
+    Edge* nuevo= (Edge*)malloc(sizeof(Edge));
+    strcpy(((char*)dest),nuevo->target);
+    nuevo->weight=Weight;
+    list_pushBack(lista, nuevo);
 
 }
-
+/*typedef struct {
+        char* target; // Etiqueta del nodo destino
+        int weight;   // Peso de la conexión
+    } Edge;
+*/
 List* getEdges(Graph* g, const char* label) {
     if (!g || !label) return NULL;
     MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)label);
@@ -50,11 +65,7 @@ List* getEdges(Graph* g, const char* label) {
         return lista;
     }
 }
-/*typedef struct {
-        char* target; // Etiqueta del nodo destino
-        int weight;   // Peso de la conexión
-    } Edge;
-*/
+
 int getWeight(Graph* g, const char* label1, const char* label2) {
     if (!g || !label1 || !label2) return -1;
     MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)label1);
@@ -80,8 +91,6 @@ List* getAdjacentLabels(Graph* g, const char* label) {
     if(par==NULL) return NULL;
     
     List* lista = (List*)par->value;
-    
-
     List* adj = list_create();
     
     Edge* aux= list_first(lista);
