@@ -40,13 +40,16 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     if (!g || !src || !dest) return;
     MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)src);
     if(par==NULL) return;
+    
     if(par->value==NULL){
         par->value = list_create();
     }
+    
     List* lista = (List*)par->value;
+    
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
-    strcpy(((char*)dest),nuevo->target);
     nuevo->weight=Weight;
+    nuevo->target = (void*)dest;
     list_pushBack(lista, nuevo);
 
 }
