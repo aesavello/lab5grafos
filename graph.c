@@ -47,17 +47,14 @@ void addEdge(Graph* g, const char* src, const char* dest, int Weight) {
     Edge* nuevo= (Edge*)malloc(sizeof(Edge));
     if(nuevo == NULL) return;
     nuevo->weight = Weight;
-    
     nuevo->target = strdup(dest);
     if(nuevo->target == NULL){
         free(nuevo->target);
         return;
     }
-    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (void*)src);
+    MapPair* par = (MapPair*)map_search(g->adjacencyMap, (char*)src);
     if(par==NULL) return;
-    if(par->value==NULL){
-        par->value = list_create();
-    }
+    if(par->value==NULL)return;
     
     List* lista = (List*)par->value;
     if(lista==NULL) return;
